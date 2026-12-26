@@ -74,7 +74,18 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 #oldu:empty{display:none}#oldu a{color:var(--act);font-weight:600}
 @media(max-width:860px){.oda .in{grid-template-columns:minmax(0,1fr);gap:0}#foto canvas{max-height:none;width:min(100%,46vh);margin:auto}.ctl{padding-top:14px}}
 </style>
-<main><section id="tasarla" class="oda"><div class="in">
+<main><form id="ara" role="search" style="display:flex;gap:8px;padding:12px max(4vw,16px)">
+<input id="kod" inputmode="numeric" placeholder="Çanta kodu (ör. 1995)" aria-label="Çanta kodu" style="flex:1;min-width:0;max-width:320px;font:inherit;padding:10px 12px;border:1.5px solid #8f8684;border-radius:8px;background:#fff;color:#241317">
+<button style="font:inherit;padding:10px 18px;border:0;border-radius:8px;background:#241317;color:#fff">Aç</button></form>
+<p id="yok" role="status" style="margin:0;padding:0 max(4vw,16px)"></p>
+<div id="m1995" hidden style="background:#fff;color:#241317;padding:16px max(4vw,16px)">
+<h1>Model 1995</h1>
+<img src="1995-on.jpg" alt="Model 1995, önden" style="display:block;width:100%;max-width:720px;margin:0 auto 16px">
+<img src="1995-ic.jpg" alt="Model 1995, iç görünüm" style="display:block;width:100%;max-width:720px;margin:0 auto 16px">
+<img src="1995-yan.jpg" alt="Model 1995, yandan" style="display:block;width:100%;max-width:720px;margin:0 auto 16px">
+<img src="1995-detay.jpg" alt="Model 1995, detay" style="display:block;width:100%;max-width:720px;margin:0 auto 16px">
+</div>
+<section id="tasarla" class="oda"><div class="in">
   <div id="foto"><canvas id="cv" width="1040" height="1280" role="img" aria-label="Seçilen deri ve renklerle çanta"></canvas><p id="bekle">Fotoğraf hazırlanıyor</p><canvas id="ci" width="1040" height="1025" role="img" aria-label="Çantanın içi ve astarı"></canvas><div id="gor"><button type="button" id="dis" aria-pressed="true">Dış</button><button type="button" id="ic" aria-pressed="false" disabled>İç</button><button type="button" id="yakin" aria-pressed="false">Yakından bak</button></div></div>
   <div class="ctl">
     <h1>Çantanızı tasarlayın</h1>
@@ -314,6 +325,15 @@ $('kaydet').onsubmit=e=>{e.preventDefault();if(!V)return;des.unshift(temiz(cfg,$
  $('bekle').remove();yaz();if(g)history.replaceState(null,'',location.pathname);
  $('on').replaceChildren(...FIK.map(f=>kart(...f)));deriler();pano();const ilk=JSON.stringify(cfg);await icYukle();if(g&&JSON.stringify(cfg)===ilk)$('oldu').textContent='Size gönderilen tasarım açıldı'+(g.ad?': '+g.ad:'.')})();
 }
+</script>
+<script>
+(()=>{const $=i=>document.getElementById(i),main=document.querySelector('main');
+function ac(k){const yeni=k==='1995';if(!yeni&&k!=='16056')return false;
+ $('m1995').hidden=!yeni;main.querySelectorAll(':scope>section').forEach(s=>s.style.display=yeni?'none':'');scrollTo(0,0);return true}
+$('ara').onsubmit=e=>{e.preventDefault();const k=$('kod').value.trim();
+ if(ac(k)){$('yok').textContent='';history.replaceState(null,'','#'+k);$('kod').blur()}else $('yok').textContent='Bu kodla çanta bulunamadı.'};
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))ac('16056')},true);
+addEventListener('hashchange',()=>ac(location.hash.slice(1)));ac(location.hash.slice(1))})();
 </script>
 </body>
 </html>
